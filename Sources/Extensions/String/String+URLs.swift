@@ -2,12 +2,14 @@ import Foundation
 
 public extension String {
 	
-	/// Returns a url if it's possible.
+	/// Returns a URL created from the string, or `nil` if the string is not a valid URL.
 	var url: URL? {
 		URL(string: self)
 	}
 	
-	/// Returns a boolean value indicating whether a string is a valid link (match must covers the whole string).
+	/// Returns a Boolean value indicating whether the string is a valid link.
+	///
+	/// The detected link must cover the whole string.
 	var isValidURL: Bool {
 		guard
 			let detector = try? NSDataDetector(
@@ -24,7 +26,7 @@ public extension String {
 		return match.range.length == utf16.count
 	}
 	
-	/// Returns a web url if it's possible.
+	/// Returns a URL created from the string if it is not a file URL, otherwise `nil`.
 	var webUrl: URL? {
 		guard let url, !url.isFileURL else {
 			return nil
@@ -32,7 +34,7 @@ public extension String {
 		return url
 	}
 	
-	/// Returns a file url if it's possible.
+	/// Returns a URL created from the string if it is a file URL, otherwise `nil`.
 	var fileUrl: URL? {
 		guard let url, url.isFileURL else {
 			return nil
@@ -40,7 +42,11 @@ public extension String {
 		return url
 	}
 	
-	/// Returns an array of detected urls
+	/// Returns an array of URLs detected in the string.
+	///
+	/// ```swift
+	/// "Visit https://swift.org".detectedURLs // [https://swift.org]
+	/// ```
 	var detectedURLs: [URL] {
 		let checkingType: NSTextCheckingResult.CheckingType = .link
 		guard let detector = try? NSDataDetector(
@@ -51,26 +57,26 @@ public extension String {
 		return detector.matches(
 			in: self,
 			options: [],
-			range: NSRange(location: 0, length: count)
+			range: NSRange(location: 0, length: utf16.count)
 		).compactMap {
 			$0.resultType == checkingType ? $0.url : nil
 		}
 	}
 	
-	/**
-	 Enumerates an array of detected urls. Process may be interrupted by
-	 setting pointer to boolean value (stop flag) to true.
-	 
-	 For Example:
-	 ```
-	 text.detectURLs { url, stop in
-	 if url == needle {
-	 // stop this loop
-	 stop.pointee = true
-	 }
-	 }
-	 ```
-	 */
+	/// Enumerates URLs detected in the string.
+	///
+	/// The enumeration may be interrupted by setting the `stop` flag to `true`.
+	///
+	/// ```swift
+	/// text.detectURLs { url, stop in
+	///     if url == needle {
+	///         stop.pointee = true
+	///     }
+	/// }
+	/// ```
+	///
+	/// - Parameter handler: A closure that takes a detected URL and a reference
+	///   to a Boolean value that stops the enumeration when set to `true`.
 	func detectURLs(
 		handler: @escaping (URL, UnsafeMutablePointer<ObjCBool>) -> Void
 	) {
@@ -83,7 +89,7 @@ public extension String {
 		dataDetector.enumerateMatches(
 			in: self,
 			options: [],
-			range: NSRange(location: 0, length: count)
+			range: NSRange(location: 0, length: utf16.count)
 		) { result, flags, stop in
 			guard
 				let result,

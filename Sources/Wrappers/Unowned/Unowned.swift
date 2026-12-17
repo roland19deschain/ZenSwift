@@ -17,6 +17,10 @@ public struct Unowned<T: AnyObject> {
 	
 }
 
+// MARK: - Sendable
+
+extension Unowned: Sendable where T: Sendable {}
+
 // MARK: - Decodable
 
 extension Unowned: Decodable where T: Decodable {

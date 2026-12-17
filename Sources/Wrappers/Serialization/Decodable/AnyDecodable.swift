@@ -2,43 +2,52 @@
 import Foundation
 #endif
 
-/**
- A type-erased `Decodable` value.
- 
- The `AnyDecodable` type forwards decoding responsibilities
- to an underlying value, hiding its specific underlying type.
- 
- You can decode mixed-type values in dictionaries
- and other collections that require `Decodable` conformance
- by declaring their contained type to be `AnyDecodable`:
- 
- let json = """
- {
- "boolean": true,
- "integer": 42,
- "double": 3.141592653589793,
- "string": "string",
- "array": [1, 2, 3],
- "nested": {
- "a": "alpha",
- "b": "bravo",
- "c": "charlie"
- },
- "null": null
- }
- """.data(using: .utf8)!
- 
- let decoder = JSONDecoder()
- let dictionary = try! decoder.decode([String: AnyDecodable].self, from: json)
- */
+/// A type-erased `Decodable` value.
+///
+/// The `AnyDecodable` type forwards decoding responsibilities
+/// to an underlying value, hiding its specific underlying type.
+///
+/// You can decode mixed-type values in dictionaries
+/// and other collections that require `Decodable` conformance
+/// by declaring their contained type to be `AnyDecodable`:
+///
+/// ```swift
+/// let json = """
+/// {
+///     "boolean": true,
+///     "integer": 42,
+///     "double": 3.141592653589793,
+///     "string": "string",
+///     "array": [1, 2, 3],
+///     "nested": {
+///         "a": "alpha",
+///         "b": "bravo",
+///         "c": "charlie"
+///     },
+///     "null": null
+/// }
+/// """.data(using: .utf8)!
+///
+/// let decoder = JSONDecoder()
+/// let dictionary = try! decoder.decode([String: AnyDecodable].self, from: json)
+/// ```
+///
+/// - SeeAlso: `AnyCodable`
+/// - SeeAlso: `AnyEncodable`
 @frozen public struct AnyDecodable: Decodable, AnyDecodableProtocol {
 	
 	// MARK: - Stored Properties
 	
+	/// The underlying value.
+	///
+	/// A missing value is stored as `Void`, a decoded `null` is stored as `NSNull`.
 	public let value: Any
 	
 	// MARK: - Life Cycle
 	
+	/// Creates a type-erased value that wraps the given value.
+	///
+	/// - Parameter value: The value to wrap, or `nil` to wrap a missing value.
 	public init<T>(_ value: T?) {
 		self.value = value ?? ()
 	}

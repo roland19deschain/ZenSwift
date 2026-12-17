@@ -2,7 +2,7 @@ import Foundation
 
 public extension Bool {
 	
-	/// Returns 1 if true, or 0 if false.
+	/// Returns `1` if the value is `true`, otherwise `0`.
 	var integer: Int {
 		self ? 1 : 0
 	}

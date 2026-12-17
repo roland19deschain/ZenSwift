@@ -2,10 +2,17 @@
 import Foundation
 #endif
 
+/// A common interface of type-erased values that can be decoded.
+///
+/// Provides the shared `Decodable` implementation for `AnyDecodable` and `AnyCodable`.
 @usableFromInline protocol AnyDecodableProtocol {
 	
+	/// The underlying value.
 	var value: Any { get }
 	
+	/// Creates a type-erased value that wraps the given value.
+	///
+	/// - Parameter value: The value to wrap, or `nil` to wrap a missing value.
 	init<T>(_ value: T?)
 	
 }
@@ -14,6 +21,13 @@ import Foundation
 
 extension AnyDecodableProtocol {
 	
+	/// Creates a new instance by decoding from the given decoder.
+	///
+	/// Tries to decode `null`, `Bool`, `Int`, `UInt`, `Double`, `String`,
+	/// arrays and dictionaries, in that order.
+	///
+	/// - Parameter decoder: The decoder to read data from.
+	/// - Throws: `DecodingError.dataCorrupted` if the value cannot be decoded.
 	public init(from decoder: Decoder) throws {
 		let container = try decoder.singleValueContainer()
 		

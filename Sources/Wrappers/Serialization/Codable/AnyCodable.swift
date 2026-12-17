@@ -1,25 +1,36 @@
 import Foundation
-/**
- A type-erased `Codable` value.
- 
- The `AnyCodable` type forwards encoding and decoding responsibilities
- to an underlying value, hiding its specific underlying type.
- 
- You can encode or decode mixed-type values in dictionaries
- and other collections that require `Encodable` or `Decodable` conformance
- by declaring their contained type to be `AnyCodable`.
- 
- - SeeAlso: `AnyEncodable`
- - SeeAlso: `AnyDecodable`
- */
+
+/// A type-erased `Codable` value.
+///
+/// The `AnyCodable` type forwards encoding and decoding responsibilities
+/// to an underlying value, hiding its specific underlying type.
+///
+/// You can encode or decode mixed-type values in dictionaries
+/// and other collections that require `Encodable` or `Decodable` conformance
+/// by declaring their contained type to be `AnyCodable`.
+///
+/// ```swift
+/// let dictionary: [String: AnyCodable] = ["integer": 42, "string": "string"]
+/// let json = try JSONEncoder().encode(dictionary)
+/// let decoded = try JSONDecoder().decode([String: AnyCodable].self, from: json)
+/// ```
+///
+/// - SeeAlso: `AnyEncodable`
+/// - SeeAlso: `AnyDecodable`
 @frozen public struct AnyCodable: Codable, AnyEncodableProtocol, AnyDecodableProtocol {
 	
 	// MARK: - Stored Properties
 	
+	/// The underlying value.
+	///
+	/// A missing value is stored as `Void`, a decoded `null` is stored as `NSNull`.
 	public let value: Any
 	
 	// MARK: - Life Cycle
 	
+	/// Creates a type-erased value that wraps the given value.
+	///
+	/// - Parameter value: The value to wrap, or `nil` to wrap a missing value.
 	public init<T>(_ value: T?) {
 		self.value = value ?? ()
 	}

@@ -1,15 +1,26 @@
 # ZenSwift
 
-[![Swift 5.9](https://img.shields.io/badge/language-Swift-blue.svg)](https://swift.org)
-[![Platform](https://img.shields.io/cocoapods/p/ZenSwift.svg?style=flat)](http://cocoapods.org/pods/ZenSwift)
-[![Version](https://img.shields.io/cocoapods/v/ZenSwift.svg?style=flat)](http://cocoapods.org/pods/ZenSwift)
-[![Swift Package Manager](https://rawgit.com/jlyonsmith/artwork/master/SwiftPackageManager/swiftpackagemanager-compatible.svg)](https://swift.org/package-manager/)
-[![License](https://img.shields.io/cocoapods/l/ZenSwift.svg?style=flat)](http://cocoapods.org/pods/ZenSwift)
+[![Swift 6.4](https://img.shields.io/badge/Swift-6.4-orange.svg)](https://swift.org)
+[![Platforms](https://img.shields.io/badge/platforms-iOS%20%7C%20tvOS%20%7C%20macOS%20%7C%20watchOS-lightgrey.svg)](https://swift.org)
+[![Swift Package Manager](https://img.shields.io/badge/SPM-compatible-brightgreen.svg)](https://swift.org/package-manager/)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## Requirements:
-- **iOS** 14.0+ / **tvOS** 14.0+ / **watchOS** 4.0+ / **macOS** 10.13+
-- Xcode 16.0+
-- Swift 5.9+
+ZenSwift is a collection of components and extensions of Swift standard library.
+
+## Requirements
+
+- **iOS** 26.0+ / **tvOS** 26.0+ / **watchOS** 26.0+ / **macOS** 26.0+
+- Xcode with Swift 6.4+
+
+## Installation
+
+ZenSwift is distributed via [Swift Package Manager](https://swift.org/package-manager/):
+
+```swift
+dependencies: [
+	.package(url: "https://github.com/roland19deschain/ZenSwift.git", from: "3.0.0")
+]
+```
 
 ## License
 

@@ -2,12 +2,20 @@ import Foundation
 
 public extension Mirror {
 	
-	/// Iterate through all of properties in the reflected subject,
-	/// and perform the same action on them.
+	/// Iterates through all properties of the reflected subject
+	/// and performs the same action on each of them.
+	///
+	/// ```swift
+	/// Mirror(reflecting: view).reflectProperties(matchingType: UILabel.self) {
+	///     $0.textColor = .red
+	/// }
+	/// ```
+	///
 	/// - Parameters:
-	///     - matchingType: The type of properties in reflecting subject which are involved.
-	///     - recursively: A Boolean value indicating whether an iteration occurs recursively.
-	///     - closure: A closure that will be apply to every property of reflecting subject.
+	///   - type: The type of properties of the reflected subject which are involved.
+	///   - recursively: A Boolean value indicating whether the iteration
+	///     goes into nested properties.
+	///   - closure: A closure that is applied to every matching property of the reflected subject.
 	func reflectProperties<T>(
 		matchingType type: T.Type = T.self,
 		recursively: Bool = false,

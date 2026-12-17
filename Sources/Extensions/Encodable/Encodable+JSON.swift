@@ -2,12 +2,12 @@ import Foundation
 
 public extension Encodable {
 	
-	/// Returns self as JSON-encoded data.
+	/// Returns `self` as JSON-encoded data, or `nil` if encoding fails.
 	var jsonData: Data? {
 		try? JSONEncoder().encode(self)
 	}
 	
-	/// Returns a JSON-encoded representation of self.
+	/// Returns a JSON-encoded UTF-8 string representation of `self`, or `nil` if encoding fails.
 	var jsonRepresentation: String? {
 		guard let jsonData else {
 			return nil
@@ -18,7 +18,10 @@ public extension Encodable {
 		)
 	}
 	
-	/// Returns dictionary representation of self.
+	/// Returns a dictionary representation of `self`.
+	///
+	/// Returns an empty dictionary if encoding fails
+	/// or `self` is not encoded as a JSON object.
 	var dictionaryRepresentation: [String: Any] {
 		guard
 			let data = try? JSONEncoder().encode(self),

@@ -2,10 +2,18 @@
 import Foundation
 #endif
 
+/// A common interface of type-erased values that can be encoded.
+///
+/// Provides the shared `Encodable` and `ExpressibleBy...Literal` implementations
+/// for `AnyEncodable` and `AnyCodable`.
 @usableFromInline protocol AnyEncodableProtocol {
 	
+	/// The underlying value.
 	var value: Any { get }
 	
+	/// Creates a type-erased value that wraps the given value.
+	///
+	/// - Parameter value: The value to wrap, or `nil` to wrap a missing value.
 	init<T>(_ value: T?)
 	
 }
@@ -14,6 +22,10 @@ import Foundation
 
 extension AnyEncodableProtocol {
 	
+	/// Encodes the underlying value into the given encoder.
+	///
+	/// - Parameter encoder: The encoder to write data to.
+	/// - Throws: `EncodingError.invalidValue` if the underlying value cannot be encoded.
 	public func encode(to encoder: Encoder) throws {
 		var container = encoder.singleValueContainer()
 		

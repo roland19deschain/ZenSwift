@@ -2,8 +2,18 @@ import Foundation
 
 public extension String {
 	
-	/// Returns a boolean which determines whether the string is smaller than  argument.
-	/// The default compression options is case insensitive and ignores diacritic marks.
+	/// Returns a Boolean value indicating whether the string is ordered before the given string.
+	///
+	/// By default, the comparison is case insensitive and ignores diacritic marks.
+	///
+	/// ```swift
+	/// "apple".isAscended(to: "Banana") // true
+	/// ```
+	///
+	/// - Parameters:
+	///   - text: The string to compare with.
+	///   - options: The options to use for the comparison.
+	/// - Returns: `true` if the receiver is ordered before `text`, otherwise `false`.
 	func isAscended(
 		to text: String,
 		options: CompareOptions = [.caseInsensitive, .diacriticInsensitive]
@@ -14,8 +24,18 @@ public extension String {
 		) == .orderedAscending
 	}
 	
-	/// Returns a boolean which determines whether the string is greater than argument.
-	/// The default compression options is case insensitive and ignores diacritic marks.
+	/// Returns a Boolean value indicating whether the string is ordered after the given string.
+	///
+	/// By default, the comparison is case insensitive and ignores diacritic marks.
+	///
+	/// ```swift
+	/// "Banana".isDescended(to: "apple") // true
+	/// ```
+	///
+	/// - Parameters:
+	///   - text: The string to compare with.
+	///   - options: The options to use for the comparison.
+	/// - Returns: `true` if the receiver is ordered after `text`, otherwise `false`.
 	func isDescended(
 		to text: String,
 		options: CompareOptions = [.caseInsensitive, .diacriticInsensitive]
@@ -26,8 +46,18 @@ public extension String {
 		) == .orderedDescending
 	}
 	
-	/// Returns a boolean which determines whether the string is equal to the argument.
-	/// The default compression options is case insensitive and ignores diacritic marks.
+	/// Returns a Boolean value indicating whether the string is equal to the given string.
+	///
+	/// By default, the comparison is case insensitive and ignores diacritic marks.
+	///
+	/// ```swift
+	/// "Café".isSame(as: "cafe") // true
+	/// ```
+	///
+	/// - Parameters:
+	///   - text: The string to compare with.
+	///   - options: The options to use for the comparison.
+	/// - Returns: `true` if the receiver is equal to `text`, otherwise `false`.
 	func isSame(
 		as text: String,
 		options: CompareOptions = [.caseInsensitive, .diacriticInsensitive]
@@ -38,18 +68,21 @@ public extension String {
 		) == .orderedSame
 	}
 	
-	/// This method will make sure we two version strings got an identical period
-	/// and the same number of digit before making the comparison.
-	/// Usage example:
-	/// ```
+	/// Compares the receiver with the given version string.
+	///
+	/// Before the comparison, the version with fewer components is padded with zeros,
+	/// so `"1.0"` and `"1.0.0"` are considered the same.
+	///
+	/// ```swift
 	/// "1.0.0".versionCompare("1.0.0") // .orderedSame
 	/// "0.0.2".versionCompare("0.0.1") // .orderedDescending
 	/// "1.0.0".versionCompare("1.1")   // .orderedAscending
 	/// ```
+	///
 	/// - Parameters:
-	///   - otherVersion: The version string to compare.
-	///   - delimiter: The delimiter ov version components.
-	/// - Returns: The `ComparisonResult` of comparing two versions strings.
+	///   - otherVersion: The version string to compare with.
+	///   - delimiter: The delimiter of version components.
+	/// - Returns: The result of comparing the two version strings.
 	func versionCompare(
 		_ otherVersion: String,
 		delimiter: String = "."

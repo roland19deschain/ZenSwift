@@ -2,10 +2,28 @@ import Foundation
 
 public extension Array where Element: Equatable {
 	
+	/// Returns the element that follows the first occurrence of the given element.
+	///
+	/// ```swift
+	/// [1, 2, 3].next(2) // 3
+	/// [1, 2, 3].next(3) // nil
+	/// ```
+	///
+	/// - Parameter item: The element to search for.
+	/// - Returns: The element after `item`, or `nil` if `item` is not found
+	///   or is the last element of the array.
 	func next(_ item: Element) -> Element? {
 		neighbor(of: item, step: 1, offset:+)
 	}
 	
+	/// Returns the element that precedes the first occurrence of the given element.
+	///
+	/// ```swift
+	/// [1, 2, 3].previous(2) // 1
+	/// ```
+	///
+	/// - Parameter item: The element to search for.
+	/// - Returns: The element before `item`, or `nil` if `item` is not found.
 	func previous(_ item: Element) -> Element? {
 		neighbor(of: item, step: 1, offset:-)
 	}

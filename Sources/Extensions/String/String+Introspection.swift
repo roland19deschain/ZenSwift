@@ -2,7 +2,7 @@ import Foundation
 
 public extension String {
 	
-	/// Returns true if string is a valid email.
+	/// Returns `true` if the string is a valid email address.
 	var isEmail: Bool {
 		NSPredicate(
 			format: "SELF MATCHES %@",
@@ -10,7 +10,7 @@ public extension String {
 		).evaluate(with: self)
 	}
 	
-	/// Returns true if string contains digits only.
+	/// Returns `true` if the string is not empty and contains only the `0-9` digits.
 	var isNumeric: Bool {
 		!isEmpty && range(
 			of: "[^0-9]",
@@ -18,14 +18,14 @@ public extension String {
 		) == nil
 	}
 	
-	/// Returns true if string contains only alphanumeric characters.
+	/// Returns `true` if the string is not empty and contains only alphanumeric characters.
 	var isAlphanumeric: Bool {
 		!isEmpty && rangeOfCharacter(
 			from: CharacterSet.alphanumerics.inverted
 		) == nil
 	}
 	
-	/// Returns true if string contains only latin alphanumeric characters.
+	/// Returns `true` if the string is not empty and contains only latin alphanumeric characters.
 	var isLatinAlphanumeric: Bool {
 		!isEmpty && range(
 			of: "[^a-zA-Z0-9]",
@@ -33,7 +33,7 @@ public extension String {
 		) == nil
 	}
 	
-	/// Returns true if string contains only cyrillic alphanumeric characters.
+	/// Returns `true` if the string is not empty and contains only latin, cyrillic and `0-9` characters.
 	var isCyrillicAlphanumeric: Bool {
 		!isEmpty && range(
 			of: "[^a-zA-Zа-яёА-ЯЁ0-9]",
@@ -41,8 +41,8 @@ public extension String {
 		) == nil
 	}
 	
-	/// Returns a boolean value indicating whether a string begins
-	/// with whitespace or new line.
+	/// Returns a Boolean value indicating whether the string begins
+	/// with a whitespace or a newline character.
 	var isBeginWithWhitespaceOrNewLine: Bool {
 		guard let first = unicodeScalars.first else {
 			return false
@@ -52,7 +52,7 @@ public extension String {
 			.contains(first)
 	}
 	
-	/// Returns a boolean value indicating whether a string
+	/// Returns a Boolean value indicating whether the string
 	/// contains at least one emoji.
 	var containsEmoji: Bool {
 		unicodeScalars.first {
@@ -60,13 +60,18 @@ public extension String {
 		} != nil
 	}
 	
-	/// Returns a boolean value indicating whether a string
+	/// Returns a Boolean value indicating whether the string
 	/// contains at least one newline character.
 	var containsNewLine: Bool {
 		rangeOfCharacter(from: .newlines) != nil
 	}
 	
-	/// Returns `true` if all the characters in a word the same, otherwise returns `false`.
+	/// Returns `true` if all the characters of the string are the same, otherwise `false`.
+	///
+	/// ```swift
+	/// "aaa".allCharactersSame // true
+	/// "aba".allCharactersSame // false
+	/// ```
 	var allCharactersSame: Bool {
 		enumerated().reduce(true) { partialResult, item in
 			guard item.offset < (count - 1) else {

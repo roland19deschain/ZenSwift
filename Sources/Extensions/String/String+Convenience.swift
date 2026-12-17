@@ -2,12 +2,16 @@ import Foundation
 
 public extension String {
 	
-	/// Returns a non-empty string or nil.
+	/// Returns the string if it is not empty, otherwise `nil`.
 	var notEmpty: String? {
 		isEmpty ? nil : self
 	}
 	
-	/// Returns hexadecimal number made from receiver if it possible.
+	/// Returns an integer parsed from the receiver as a hexadecimal number, or `nil` if it is not possible.
+	///
+	/// ```swift
+	/// "ff".hex // 255
+	/// ```
 	var hex: Int? {
 		Int(self, radix: 16)
 	}

@@ -28,6 +28,10 @@ public extension Weak {
 	
 }
 
+// MARK: - Sendable
+
+extension Weak: Sendable where T: Sendable {}
+
 // MARK: - Decodable
 
 extension Weak: Decodable where T: Decodable {

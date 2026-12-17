@@ -2,10 +2,19 @@ import Foundation
 
 public extension FloatingPoint {
 	
-	/// Approximate equality with relative tolerance.
+	/// Returns a Boolean value indicating whether the value is approximately equal
+	/// to the given value within the specified tolerance.
+	///
+	/// `NaN` is never equal to anything, infinities are equal only to infinities of the same sign.
+	///
+	/// ```swift
+	/// (0.1 + 0.2).isAlmostEqual(0.3) // true
+	/// ```
+	///
 	/// - Parameters:
-	///   - value: the value to compare with `self`
-	///   - tolerance: the relative tolerance to use for the comparison
+	///   - value: The value to compare with `self`.
+	///   - tolerance: The tolerance to use for the comparison.
+	///     Must be in the `[.ulpOfOne, 1)` range.
 	/// - Returns: `true` if `self` is almost equal to `value`, otherwise `false`.
 	func isAlmostEqual(
 		_ value: Self,

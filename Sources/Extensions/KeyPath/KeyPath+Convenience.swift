@@ -2,10 +2,9 @@ import Foundation
 
 public extension KeyPath {
 	
-	/// Returns self as a string.
+	/// Returns the key path as a string.
 	///
-	/// Usage example:
-	/// ```
+	/// ```swift
 	/// let stringValue = (\Foo.bar).stringValue
 	/// print(stringValue) // prints "bar"
 	/// ```

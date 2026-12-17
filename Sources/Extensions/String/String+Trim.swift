@@ -10,7 +10,7 @@ public extension String {
 		trimmingCharacters(in: .whitespacesAndNewlines)
 	}
 	
-	/// Removes spaces and newlines at the beginning and end.
+	/// Removes whitespaces and new lines from both ends of the string.
 	mutating func trim() {
 		self = trimmingCharacters(in: .whitespacesAndNewlines)
 	}
@@ -31,7 +31,7 @@ public extension String {
 		)
 	}
 	
-	/// Removes spaces and newlines from the end of the string.
+	/// Removes whitespaces and new lines from the end of the string.
 	mutating func trimTail() {
 		self = replacingOccurrences(
 			of: "\\s+$",
@@ -56,7 +56,7 @@ public extension String {
 		)
 	}
 	
-	/// Removes spaces and newlines from the start of the string.
+	/// Removes whitespaces and new lines from the start of the string.
 	mutating func trimHead() {
 		self = replacingOccurrences(
 			of: "^\\s+",
@@ -71,20 +71,33 @@ public extension String {
 
 public extension String {
 	
-	enum TruncationPosition {
+	/// The position in a string where the truncation occurs.
+	enum TruncationPosition: Sendable {
+		/// The beginning of the string is cut off.
 		case head
+		/// The middle of the string is cut off.
 		case middle
+		/// The end of the string is cut off.
 		case tail
 	}
 	
-	/// Truncates the string to the specified `length` in the specified `position
-	/// and appends an optional `replacement` string if it longer.
+	/// Returns the string truncated to the specified limit at the specified position,
+	/// with the `replacement` string inserted instead of the cut piece.
+	///
+	/// If the string is not longer than `limit`, it is returned unchanged.
+	/// The length of `replacement` is not counted in `limit`.
+	///
+	/// ```swift
+	/// "Hello, world".truncated(limit: 5, replacement: "…")                    // "Hello…"
+	/// "Hello, world".truncated(limit: 5, position: .head, replacement: "…")   // "…world"
+	/// "Hello, world".truncated(limit: 6, position: .middle, replacement: "…") // "Hel…rld"
+	/// ```
 	///
 	/// - Parameters:
-	///   - limit: Desired maximum lengths of a string.
+	///   - limit: The maximum number of characters kept from the original string.
 	///   - position: The position in the string to be truncated.
-	///   - replacement: A `String` that will be placed after the truncation instead of a cut piece.
-	/// - Returns: A `String` object obtained by truncating the original.
+	///   - replacement: A string that is placed instead of the cut piece.
+	/// - Returns: A string obtained by truncating the receiver.
 	func truncated(
 		limit: Int,
 		position: TruncationPosition = .tail,
@@ -106,13 +119,16 @@ public extension String {
 		}
 	}
 	
-	/// Truncates the string to the specified length in the specified position
-	/// and appends an optional replacement string if it longer.
+	/// Truncates the string to the specified limit at the specified position,
+	/// inserting the `replacement` string instead of the cut piece.
+	///
+	/// If the string is not longer than `limit`, it stays unchanged.
+	/// The length of `replacement` is not counted in `limit`.
 	///
 	/// - Parameters:
-	///   - limit: Desired maximum lengths of a string.
+	///   - limit: The maximum number of characters kept from the original string.
 	///   - position: The position in the string to be truncated.
-	///   - replacement: A `String` that will be placed after the truncation instead of a cut piece.
+	///   - replacement: A string that is placed instead of the cut piece.
 	mutating func truncate(
 		limit: Int,
 		position: TruncationPosition = .tail,

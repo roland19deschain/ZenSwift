@@ -2,10 +2,9 @@ import Foundation
 
 public extension Optional {
 	
-	/// Convenient for casting multiple nested optionals to a specified type.
+	/// Casts multiple nested optionals to the specified type.
 	///
-	/// For example:
-	/// ```Swift
+	/// ```swift
 	/// let result: Int???????? = 45
 	/// print(result) // Optional(Optional(Optional(Optional(Optional(Optional(Optional(Optional(45))))))))
 	///
@@ -13,8 +12,9 @@ public extension Optional {
 	/// print(unwrapped) // Optional(45)
 	/// ```
 	///
-	/// - Parameter type: A type to convert to.
-	/// - Returns: Optional unwrapped value.
+	/// - Parameter type: A type to cast to.
+	/// - Returns: The unwrapped value cast to `type`, or `nil` if there is no value
+	///   or it cannot be cast.
 	func unwrap<T>(_ type: T.Type) -> T? {
 		self as? T
 	}
@@ -23,12 +23,19 @@ public extension Optional {
 
 public extension Optional {
 	
+	/// An error thrown when unwrapping an optional fails.
 	enum Error: Swift.Error {
+		/// The optional has no value.
 		case tryUnwrapNil
 	}
 	
 	/// Returns the wrapped value of this instance.
-	/// If there is no value method throw an error `tryUnwrapNil`.
+	///
+	/// ```swift
+	/// let value = try optionalValue.tryUnwrap
+	/// ```
+	///
+	/// - Throws: `Optional.Error.tryUnwrapNil` if there is no value.
 	var tryUnwrap: Wrapped {
 		get throws {
 			switch self {

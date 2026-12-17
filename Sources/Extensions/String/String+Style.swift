@@ -2,7 +2,11 @@ import Foundation
 
 public extension String {
 	
-	/// Camel case stylized string.
+	/// Returns the string converted to camel case.
+	///
+	/// ```swift
+	/// "Hello big world".camelCased // "helloBigWorld"
+	/// ```
 	var camelCased: String {
 		guard contains(" ") || contains("\n") else {
 			return lowercased()

@@ -2,15 +2,21 @@ import Foundation
 
 public extension Dictionary {
 	
-	/// Dictionary merging strategy.
-	enum MergeStrategy {
+	/// A strategy that resolves conflicting keys when merging dictionaries.
+	enum MergeStrategy: Sendable {
+		/// The value from the merged dictionary replaces the current value.
 		case override
+		/// The current value is kept, the value from the merged dictionary is ignored.
 		case skip
 	}
 	
-	/// Merges the dictionary with dictionaries passed. The latter dictionaries
-	/// will override values of the keys that are already set.
-	/// - Parameter dictionaries: A comma seperated list of dictionaries.
+	/// Merges the dictionary with the given dictionaries.
+	///
+	/// The latter dictionaries override values of the keys that are already set.
+	///
+	/// - Warning: Keys and values of `dictionaries` are force cast to `Key` and `Value`,
+	///   so passing incompatible types causes a runtime crash.
+	/// - Parameter dictionaries: A comma-separated list of dictionaries.
 	mutating func mergeByOverring<K, V>(_ dictionaries: Dictionary<K, V>...) {
 		for dictionary in dictionaries {
 			for (key, value) in dictionary {
@@ -19,9 +25,15 @@ public extension Dictionary {
 		}
 	}
 	
-	/// Merges the given dictionary into this dictionary, using given strategy.
+	/// Merges the given dictionary into this dictionary using the given strategy.
+	///
+	/// ```swift
+	/// var dictionary = ["a": 1]
+	/// dictionary.merge(strategy: .skip, dictionary: ["a": 2, "b": 3]) // ["a": 1, "b": 3]
+	/// ```
+	///
 	/// - Parameters:
-	///   - strategy: A strategy to merge.
+	///   - strategy: A strategy that resolves conflicting keys.
 	///   - dictionary: A dictionary to merge.
 	mutating func merge(
 		strategy: MergeStrategy,

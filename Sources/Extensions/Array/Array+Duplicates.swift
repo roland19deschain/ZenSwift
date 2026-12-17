@@ -4,6 +4,10 @@ public extension Array where Element: Hashable {
 	
 	/// Returns only unique elements of the array, the
 	/// remaining elements keep their original order.
+	///
+	/// ```swift
+	/// [3, 1, 3, 2, 1].uniques // [3, 1, 2]
+	/// ```
 	var uniques: [Element] {
 		var added: [Element: Bool] = [:]
 		return filter {

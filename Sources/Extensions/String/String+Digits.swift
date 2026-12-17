@@ -2,7 +2,7 @@ import Foundation
 
 public extension String {
 	
-	/// Returns true if there is at least one digit in the string.
+	/// Returns `true` if there is at least one digit in the string.
 	var hasDigits: Bool {
 		rangeOfCharacter(
 			from: .decimalDigits,
@@ -11,7 +11,11 @@ public extension String {
 		) != nil
 	}
 	
-	/// Returns a string consisting only of digits.
+	/// Returns a string consisting only of the digits of the receiver.
+	///
+	/// ```swift
+	/// "+1 (555) 010-99".digits // "155501099"
+	/// ```
 	var digits: String {
 		components(
 			separatedBy: CharacterSet.decimalDigits.inverted
