@@ -20,10 +20,12 @@ public extension Array where Element: Equatable {
 	///
 	/// ```swift
 	/// [1, 2, 3].previous(2) // 1
+	/// [1, 2, 3].previous(1) // nil
 	/// ```
 	///
 	/// - Parameter item: The element to search for.
-	/// - Returns: The element before `item`, or `nil` if `item` is not found.
+	/// - Returns: The element before `item`, or `nil` if `item` is not found
+	///   or is the first element of the array.
 	func previous(_ item: Element) -> Element? {
 		neighbor(of: item, step: 1, offset:-)
 	}
@@ -35,7 +37,7 @@ public extension Array where Element: Equatable {
 	) -> Element? {
 		guard
 			let index = firstIndex(of: item),
-			offset(index, step) < count
+			indices.contains(offset(index, step))
 		else {
 			return nil
 		}

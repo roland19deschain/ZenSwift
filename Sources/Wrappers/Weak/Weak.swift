@@ -77,7 +77,7 @@ extension Weak: Hashable where T: Hashable {
 extension Weak: CustomStringConvertible where T: CustomStringConvertible {
 	
 	public var description: String {
-		value?.description ?? "\(self)"
+		value?.description ?? "nil"
 	}
 	
 }
@@ -87,7 +87,7 @@ extension Weak: CustomStringConvertible where T: CustomStringConvertible {
 extension Weak: CustomDebugStringConvertible where T: CustomDebugStringConvertible {
 	
 	public var debugDescription: String {
-		value?.debugDescription ?? "\(self)"
+		value?.debugDescription ?? "Weak<\(T.self)>(nil)"
 	}
 	
 }
